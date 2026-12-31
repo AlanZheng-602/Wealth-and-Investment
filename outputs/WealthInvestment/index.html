@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Wealth&Investment</title
+  ><link rel="stylesheet" href="style.css" />
+  <body>
+    <aside>
+      <div class="logo">
+        <svg viewBox="0 0 44 44">
+          <rect width="44" height="44" rx="13" fill="#c4f4b2" />
+          <path
+            d="M8 14l7 17 7-14 6 14 8-22"
+            fill="none"
+            stroke="#193337"
+            stroke-width="4"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <div>Wealth<span>&</span>Investment<small>个人资产管理</small></div>
+      </div>
+      <nav id="nav"></nav>
+      <div class="foot">
+        <i></i> 本机 SQLite　·　V3.0<br /><button onclick="quit()">
+          退出本地服务
+        </button>
+      </div>
+    </aside>
+    <main>
+      <header class="row">
+        <div>
+          <h1 id="title"></h1>
+          <small id="subtitle"></small>
+        </div>
+        <div class="bar">
+          <button id="privacy" onclick="hideMoney()">隐藏金额</button
+          ><select
+            aria-label="本位币"
+            id="unit"
+            onchange="changeUnit(this.value)"
+          >
+            <option>CNY</option>
+            <option>HKD</option></select
+          ><button onclick="deal('转账')">⇄ 转账</button
+          ><button class="primary" onclick="deal('收入')">＋ 记一笔</button>
+        </div>
+      </header>
+      <div id="app">正在打开本地账本…</div>
+    </main>
+    <dialog id="dlg"></dialog>
+    <div id="toast" hidden role="status"></div>
+    <input type="file" hidden id="file" accept=".json" />
+    <script src="main.js"></script>
+  </body>
+</html>
